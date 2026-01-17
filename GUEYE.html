@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="WAJAAIS — West African Journal of Artificial Intelligence and Agroecological Systems." />
+    <title>WAJAAIS — West African Journal of AI & Agroecological Systems</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <style>
+        :root {
+            --green: #2c6e49;
+            --green-light: #eef5f0;
+            --gold: #d4af37;
+            --gold-light: #fdfae9;
+            --text-dark: #1a202c;
+            --text-muted: #4a5568;
+            --bg: #f3f7f9;
+            --card: #ffffff;
+            --radius: 12px;
+            --maxwidth: 1140px;
+            font-family: "Inter", sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+        
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* --- Typographie --- */
+        h1, h2, h3 { 
+            font-family: "Montserrat", sans-serif; 
+            color: var(--green);
+            margin-top: 0;
+        }
+
+        a { color: var(--green); text-decoration: none; transition: 0.2s; }
+        a:hover { opacity: 0.8; text-decoration: underline; }
+
+        /* --- Layout --- */
+        .container {
+            max-width: var(--maxwidth);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header.site-header {
+            background: var(--green);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .brand { display: flex; align-items: center; gap: 15px; }
+        
+        .logo {
+            width: 60px; height: 60px;
+            background: var(--gold);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; color: white; font-size: 14px;
+        }
+
+        /* --- Navigation --- */
+        nav.top-nav { display: flex; align-items: center; gap: 20px; }
+        .nav-links { display: flex; gap: 15px; }
+        .nav-links a { color: white; font-size: 14px; font-weight: 500; }
+        
+        .cta-button {
+            background: var(--gold);
+            color: white !important;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none !important;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: white;
+            padding: 40px;
+            margin: 30px 0;
+            border-radius: var(--radius);
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 30px;
+            border-left: 6px solid var(--gold);
+        }
+
+        .hero h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 15px; }
+        .hero .lead { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 25px; }
+
+        /* --- Main Content Grid --- */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        section {
+            background: white;
+            padding: 25px;
+            border-radius: var(--radius);
+            margin-bottom: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        /* --- Elements de contenu --- */
+        .article-card {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        .article-card:last-child { border: none; }
+        
+        .badge {
+            background: var(--green-light);
+            color: var(--green);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* --- Formulaire --- */
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 14px; }
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            background: #f8fafc;
+        }
+        button.primary {
+            background: var(--green);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        /* --- Sidebar --- */
+        aside h3 { font-size: 1.1rem; border-bottom: 2px solid var(--gold); padding-bottom: 5px; }
+        .sidebar-box { background: white; padding: 20px; border-radius: var(--radius); margin-bottom: 20px; }
+
+        /* --- Responsive --- */
+        @media (max-width: 900px) {
+            .hero, .grid-layout { grid-template-columns: 1fr; }
+            .header-content { flex-direction: column; text-align: center; }
+            .nav-links { display: none; } /* On cache pour simplifier ici */
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <div class="brand">
+                <div class="logo">WAJAAIS</div>
+                <div>
+                    <div style="font-weight: 700; font-size: 1.1rem">WAJAAIS Journal</div>
+                    <div style="font-size: 0.8rem; opacity: 0.9">Alioune Diop University of Bambey, Senegal</div>
+                </div>
+            </div>
+            <nav class="top-nav">
+                <div class="nav-links">
+                    <a href="#about">About</a>
+                    <a href="#current">Issues</a>
+                    <a href="#submit">Submissions</a>
+                </div>
+                <a href="#submit" class="cta-button">Submit Paper</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="hero">
+            <div class="hero-text">
+                <span class="badge">Inaugural Call</span>
+                <h1>Advancing AI & Sustainable Agroecology</h1>
+                <p class="lead">Peer-reviewed research on Machine Learning and Remote Sensing for sustainable agriculture in West Africa.</p>
+                <div style="display: flex; gap: 15px;">
+                    <a href="#submit" class="cta-button">Submit Manuscript</a>
+                    <a href="#current" style="padding: 8px 16px; border: 1px solid #ddd; border-radius: 6px;">Browse Archive</a>
+                </div>
+            </div>
+            <div class="sidebar-box" style="background: var(--gold-light); border: 1px solid var(--gold);">
+                <div style="font-weight: 700; margin-bottom: 10px;">Latest Issue</div>
+                <div style="font-size: 0.9rem;">Vol 1, Issue 1 (2025)</div>
+                <p style="font-size: 0.85rem; color: var(--text-muted);">Hybrid Bi-LSTM modeling for cereal yields.</p>
+                <a href="#" class="small" style="font-weight: 600;">Read PDF →</a>
+            </div>
+        </div>
+
+        <div class="grid-layout">
+            <div class="main-content">
+                <section id="about">
+                    <h2>About the Journal</h2>
+                    <p>WAJAAIS is a peer-reviewed open access journal. We focus on the intersection of <strong>Artificial Intelligence</strong> and <strong>Agroecology</strong>.</p>
+                    <ul style="column-count: 2; padding-left: 20px; font-size: 0.95rem;">
+                        <li>Biannual Publication</li>
+                        <li>English & French</li>
+                        <li>CC BY 4.0 License</li>
+                        <li>No APC (Initially)</li>
+                    </ul>
+                </section>
+
+                <section id="current">
+                    <h2>Current Issue</h2>
+                    <div class="article-card">
+                        <span class="badge">Research Paper</span>
+                        <h3 style="font-size: 1.1rem; margin: 8px 0;">Comparative Modeling of Cereal Yields in Senegal</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">Gueye P.E.A., et al. — Analysis of Bi-LSTM & Ensemble methods.</p>
+                        <a href="#" style="font-weight: 600; font-size: 0.9rem;">View Abstract</a> | <a href="#" style="font-weight: 600; font-size: 0.9rem;">Download PDF</a>
+                    </div>
+                </section>
+
+                <section id="submit">
+                    <h2>Manuscript Submission</h2>
+                    <form onsubmit="event.preventDefault(); alert('Submissions are not active yet.');">
+                        <div class="form-group">
+                            <label>Corresponding Author</label>
+                            <input type="text" placeholder="Full Name" required>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" placeholder="email@uadb.edu.sn" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Research Domain</label>
+                                <select>
+                                    <option>Machine Learning</option>
+                                    <option>Remote Sensing</option>
+                                    <option>Agroecology</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Manuscript Title</label>
+                            <input type="text" placeholder="Title of your paper">
+                        </div>
+                        <button type="submit" class="primary">Upload and Submit (.pdf)</button>
+                    </form>
+                </section>
+            </div>
+
+            <aside>
+                <div class="sidebar-box">
+                    <h3>Important Dates</h3>
+                    <p style="font-size: 0.9rem;"><strong>Deadline:</strong> Dec 30, 2025<br>
+                    <strong>Notification:</strong> Jan 20, 2026</p>
+                </div>
+                <div class="sidebar-box">
+                    <h3>Author Tools</h3>
+                    <ul style="padding-left: 15px; font-size: 0.9rem; line-height: 2;">
+                        <li><a href="#">Word Template</a></li>
+                        <li><a href="#">LaTeX Template</a></li>
+                        <li><a href="#">Ethical Guidelines</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer style="background: #e2e8f0; padding: 40px 0; margin-top: 50px;">
+        <div class="container" style="text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+            <p>© 2025 WAJAAIS — Faculty of Applied Sciences (UADB), Senegal</p>
+            <div style="display: flex; justify-content: center; gap: 20px;">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
